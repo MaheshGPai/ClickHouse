@@ -3,6 +3,7 @@
 
 #include <AggregateFunctions/AggregateFunctionFactory.h>
 #include <AggregateFunctions/Combinators/AggregateFunctionCombinatorFactory.h>
+#include "config.h"
 
 
 namespace DB
@@ -121,6 +122,19 @@ void registerAggregateFunctionCombinatorTuple(AggregateFunctionCombinatorFactory
 void registerAggregateFunctionCombinatorsArgMinArgMax(AggregateFunctionCombinatorFactory & factory);
 
 
+#if USE_DATASKETCHES
+void registerAggregateFunctionSerializedHLL(AggregateFunctionFactory & factory);
+void registerAggregateFunctionMergeSerializedHLL(AggregateFunctionFactory & factory);
+void registerAggregateFunctionSerializedTDigest(AggregateFunctionFactory & factory);
+void registerAggregateFunctionSerializedDoubleSketch(AggregateFunctionFactory & factory);
+void registerAggregateFunctionMergeSerializedDoubleSketch(AggregateFunctionFactory & factory);
+void registerAggregateFunctionSerializedItemSketch(AggregateFunctionFactory & factory);
+void registerAggregateFunctionMergeSerializedItemSketch(AggregateFunctionFactory & factory);
+void registerAggregateFunctionLatencyValuesAndWeights(AggregateFunctionFactory & factory);
+void registerAggregateFunctionSerializedKLL(AggregateFunctionFactory & factory);
+void registerAggregateFunctionMergeSerializedKLL(AggregateFunctionFactory & factory);
+#endif
+
 void registerAggregateFunctions()
 {
     {
@@ -219,6 +233,19 @@ void registerAggregateFunctions()
         registerAggregateFunctionDistinctJSONPathsAndTypes(factory);
         registerAggregateFunctionMergedJSONPatch(factory);
         registerAggregateFunctionTimeseries(factory);
+
+#if USE_DATASKETCHES
+        registerAggregateFunctionSerializedHLL(factory);
+        registerAggregateFunctionMergeSerializedHLL(factory);
+        registerAggregateFunctionSerializedTDigest(factory);
+        registerAggregateFunctionSerializedDoubleSketch(factory);
+        registerAggregateFunctionMergeSerializedDoubleSketch(factory);
+        registerAggregateFunctionSerializedItemSketch(factory);
+        registerAggregateFunctionMergeSerializedItemSketch(factory);
+        registerAggregateFunctionLatencyValuesAndWeights(factory);
+        registerAggregateFunctionSerializedKLL(factory);
+        registerAggregateFunctionMergeSerializedKLL(factory);
+#endif
 
         registerWindowFunctions(factory);
     }

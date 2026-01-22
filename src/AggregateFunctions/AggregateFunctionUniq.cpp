@@ -484,6 +484,25 @@ FROM example_theta;
 
     factory.registerFunction("uniqTheta",
         {createAggregateFunctionUniq<AggregateFunctionUniqThetaData, AggregateFunctionUniqThetaDataForVariadic>, documentation_uniqTheta, properties});
+
+    /// uniqHLL documentation
+    FunctionDocumentation::Description description_uniqHLL = R"(
+Calculates the approximate number of different argument values using an Apache DataSketches HyperLogLog (HLL) sketch.
+    )";
+    FunctionDocumentation::Syntax syntax_uniqHLL = R"(
+uniqHLL(x[, ...])
+    )";
+    FunctionDocumentation::Arguments arguments_uniqHLL = {
+        {"x", "The function takes a variable number of parameters.", {"Tuple(T)", "Array(T)", "Date", "DateTime", "String", "(U)Int*", "Float*", "Decimal"}}
+    };
+    FunctionDocumentation::ReturnedValue returned_value_uniqHLL = {"Returns a UInt64-type number representing the approximate number of different argument values.", {"UInt64"}};
+    FunctionDocumentation::Examples examples_uniqHLL = {};
+    FunctionDocumentation::IntroducedIn introduced_in_uniqHLL = {};
+    FunctionDocumentation::Category category_uniqHLL = FunctionDocumentation::Category::AggregateFunction;
+    FunctionDocumentation documentation_uniqHLL = {description_uniqHLL, syntax_uniqHLL, arguments_uniqHLL, {}, returned_value_uniqHLL, examples_uniqHLL, introduced_in_uniqHLL, category_uniqHLL};
+
+    factory.registerFunction("uniqHLL",
+        {createAggregateFunctionUniq<AggregateFunctionUniqHLLData, AggregateFunctionUniqHLLDataForVariadic>, documentation_uniqHLL, properties});
 #endif
 
 }
